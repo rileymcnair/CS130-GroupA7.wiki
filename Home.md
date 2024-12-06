@@ -106,4 +106,31 @@ The third section of the Meals page allows users to view and favorite the meals 
 Upon saving to favorites, it will automatically show up under the user's favorited meals section above, as well as be noted as a meal logged under that current day to be displayed on the dashboard.
 <img width="1792" alt="Screenshot 2024-12-06 at 2 13 35 AM" src="https://github.com/user-attachments/assets/21f5b14e-87ea-47a2-ba27-d0edd3a7e66a">
 
+## Dashboard
+Visiting the Dashboard topic again, now that our new user has filled their profile with a plethora of meals and workouts across different days, they are now able to see their meals, workouts, daily macros, calories burned/consumed, and more information like their height and weight at that time.
+
+Below is a view of the user's dashboard on Thurs, Nov 28, 2024.
+ 
+<img width="1792" alt="Screenshot 2024-12-06 at 2 19 31 AM" src="https://github.com/user-attachments/assets/d45701af-b9dc-479c-a28a-2b5bec3d2952">
+
+## Calendar-based tracking of health progress
+If we select another date on the calendar, we see the growth/progress in the user's daily macros, weight, calories consumed, etc. We also see the different collection of workouts and meals the user has logged for that day.
+<img width="1792" alt="Screenshot 2024-12-06 at 2 20 03 AM" src="https://github.com/user-attachments/assets/fb472aa7-7892-4b92-802f-b0b65c18cbf4">
+
+Users are also able to directly edit some of their profile information from the dashboard, such as their weight.
+<img width="1102" alt="Screenshot 2024-12-06 at 2 21 22 AM" src="https://github.com/user-attachments/assets/03e652a2-d0a5-4715-9dba-b1f3140a9b1b">
+
+They can also see a closer breakdown of the cumulative macros they've consumed on that day, as a total of all meals' macros.
+<img width="381" alt="Screenshot 2024-12-06 at 2 22 11 AM" src="https://github.com/user-attachments/assets/89dbf67a-af42-4c18-8d7e-a5e5f58840e6">
+
+## View date-logged workouts and meals
+The dashboard shows a condensed version of the meals and workouts displayed on the Meals and Workouts pages. If the user wants to view them in more detail, simply click on `View` and it will render the same Workout/Meal card as shown on the dedicated Meal and Workouts pages.
+<img width="833" alt="Screenshot 2024-12-06 at 2 24 12 AM" src="https://github.com/user-attachments/assets/29d28d71-a3d4-4b01-a00c-05889cc62852">
+
+<img width="616" alt="Screenshot 2024-12-06 at 2 24 30 AM" src="https://github.com/user-attachments/assets/a9903219-684f-458e-a3af-4636c1df5c1b">
+
+## Add meals and workouts from dashboard
+To directly add workouts / meals from the dashboard, clicking the `+` icon will directly take the user to the Workouts or Meals page, respectively.
+<img width="1619" alt="Screenshot 2024-12-06 at 2 26 25 AM" src="https://github.com/user-attachments/assets/48fd9811-14fd-4ff5-ae19-34894dbf66b9">
+
 
