@@ -22,7 +22,7 @@ npm install; npm run start
 3. Add the created json file to your repo
 4. Rename the file as serviceAccountKey.json
 
-## 3. Obtain API key
+## 3. Obtain Google Gemini API key
 1. Go to https://aistudio.google.com/app/apikey
 2. Generate an API token
 3. Paste the token in `.env` file
