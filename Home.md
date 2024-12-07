@@ -1,4 +1,45 @@
-# Installation / Deployment instructions:
+# Installation instructions:
+
+## 1. Clone the repo to run locally
+```
+git clone https://github.com/rileymcnair/CS130-GroupA7.git
+```
+
+## 2. Install server dependencies
+```
+pip3 install -r requirements.txt
+```
+
+## 3. React App dependencies and run react app
+```
+npm install; npm run start
+```
+
+## 2. Get DB credentials
+1. Navigate to Firebase Project Settings / Service Accounts
+     https://console.firebase.google.com/u/1/project/cs130-group-project-9b447/settings/serviceaccounts/adminsdk
+2. Press Generate New Private Key (in Python)
+3. Add the created json file to your repo
+4. Rename the file as serviceAccountKey.json
+
+## 3. Obtain API key
+1. Go to https://aistudio.google.com/app/apikey
+2. Generate an API token
+3. Paste the token in `.env` file
+```
+GOOGLE_API_KEY=API-key
+```
+
+## 4. Run the Flask Application
+In another terminal, run:
+
+```
+python3 app.py
+```
+You can test server is running by checking `http://127.0.0.1:5000/health`. Response should say:
+```
+App is running!
+```
 
 # Use Instructions:
 ## Registration & Login:
