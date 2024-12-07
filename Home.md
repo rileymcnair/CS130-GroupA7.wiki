@@ -15,7 +15,7 @@ pip3 install -r requirements.txt
 npm install; npm run start
 ```
 
-## 2. Get DB credentials
+## 4. Get DB credentials
 1. Navigate to Firebase Project Settings / Service Accounts
      https://console.firebase.google.com/u/1/project/cs130-group-project-9b447/settings/serviceaccounts/adminsdk
 2. Press Generate New Private Key (in Python)
@@ -30,7 +30,7 @@ npm install; npm run start
 GOOGLE_API_KEY=API-key
 ```
 
-## 4. Run the Flask Application
+## 5. Run the Flask Application
 In another terminal, run:
 
 ```
