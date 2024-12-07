@@ -174,4 +174,107 @@ The dashboard shows a condensed version of the meals and workouts displayed on t
 To directly add workouts / meals from the dashboard, clicking the `+` icon will directly take the user to the Workouts or Meals page, respectively.
 <img width="1619" alt="Screenshot 2024-12-06 at 2 26 25 AM" src="https://github.com/user-attachments/assets/48fd9811-14fd-4ff5-ae19-34894dbf66b9">
 
+# How to deploy your app
+
+Deploy **Firebase Frontend (React)** and **Flask Backend** using Docker and Google Cloud Run.
+
+---
+
+## Deploying the Firebase Frontend (React)
+
+### Prerequisites
+- **Firebase Project**: Created in the [Firebase Console](https://console.firebase.google.com/).
+- **Firebase CLI**: Installed via:
+```
+npm install -g firebase-tools 
+```
+### Steps
+1. Login to Firebase CLI
+```
+firebase login 
+```
+2. Initialize Firebase Hosting
+- Run: 
+```
+firebase init hosting
+```
+- Select your Firebase project.
+- Use `build` as the public directory
+- Enable single-page app mode(when prompted)
+3. Build and Deploy
+- Build the React app:
+```
+npm run build
+```
+- Deploy to Firebase
+```
+firebase deploy
+```
+- Firebase will provide a hosting URL
+
+## Deploying the Backend (Flask) with Docker and Google Cloud Run
+
+### Prerequisites
+1. Ensure you have:
+   - **Google Cloud CLI**: Installed via [Cloud SDK Instructions](https://cloud.google.com/sdk/docs/install).
+   - **Google Cloud Project**: Created in the [Google Cloud Console](https://console.cloud.google.com/).
+   - **Docker**: Installed locally.
+
+### Steps
+1. **Enable Cloud Services**
+   - Enable the necessary Google Cloud APIs:
+     ```bash
+     gcloud services enable run.googleapis.com containerregistry.googleapis.com
+     ```
+
+2. **Create a Dockerfile**
+   - Add a `Dockerfile` to your Flask project:
+     ```dockerfile
+     FROM python:3.9-slim
+
+     WORKDIR /app
+     COPY . .
+     RUN pip install -r requirements.txt
+
+     EXPOSE 8080
+     CMD ["gunicorn", "-b", "0.0.0.0:8080", "app:app"]
+     ```
+
+3. **Build and Push Docker Image**
+   - Build the image:
+     ```bash
+     docker build -t gcr.io/<your-project-id>/flask-backend .
+     ```
+   - Authenticate and push the image to Google Container Registry:
+     ```bash
+     gcloud auth configure-docker
+     docker push gcr.io/<your-project-id>/flask-backend
+     ```
+
+4. **Deploy to Google Cloud Run**
+   - Deploy your backend service to Google Cloud Run:
+     ```bash
+     gcloud run deploy flask-backend \
+         --image gcr.io/<your-project-id>/flask-backend \
+         --platform managed \
+         --region <your-region> \
+         --allow-unauthenticated
+     ```
+   - Replace `<your-region>` with a valid region (e.g., `us-central1`).
+   - Once deployed, Cloud Run will provide a public URL (e.g., `https://flask-backend-xyz.a.run.app`).
+
+5. **Retrieve the Cloud Run URL**
+   - After deployment, you will receive a public URL for your Flask backend, which can be used to connect the frontend.
+
+---
+
+### Notes
+- Make sure the `requirements.txt` file includes all necessary dependencies (e.g., Flask, Gunicorn).
+- Use a `.env` file or secret manager for sensitive configurations (e.g., database URLs or API keys).
+- Test the deployed backend by visiting the Cloud Run URL in your browser or using a tool like `curl` or Postman.
+- In order to deploy frontend continuously, service account used must have `Firebase Hosting Admin` or equivalent.
+- In order to deploy backend continuously, create a service account on google cloud with `Cloud Run Admin` and `Storage Admin` or equivalent.
+- CI/CD requires service account json file from Firebase to be added to repository secrets as `FIREBASE_SERVICE_ACCOUNT`.
+
+
 
